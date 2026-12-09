@@ -7,5 +7,15 @@ resource "azurerm_api_connection" "api_connections" {
   display_name        = each.value.display_name
   parameter_values    = each.value.parameter_values
   tags                = each.value.tags
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
